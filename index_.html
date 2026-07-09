@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percorsi di formazione — Angular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f3f9;
+    --surface:#ffffff;
+    --ink:#171522;
+    --ink-soft:#45424f;
+    --muted:#7d7a89;
+    --line:#e6e3ef;
+    --line-soft:#efedf5;
+    --accent:#d31f6c;
+    --accent-2:#7b2fe0;
+    --accent-grad:linear-gradient(115deg,#e0246e 0%,#8b2fe0 100%);
+    --accent-wash:linear-gradient(115deg,rgba(224,36,110,.10),rgba(139,47,224,.10));
+    --note-bg:#fbf4e8;
+    --note-line:#efd9b4;
+    --note-ink:#8a5a1c;
+    --valid-bg:#f6effc;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(23,21,34,.04),0 12px 34px -18px rgba(60,30,90,.22);
+    --maxw:1080px;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:64px 0 40px}
+  .hero::after{
+    content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;
+    background:var(--accent-grad);filter:blur(10px);opacity:.10;border-radius:50%;
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:500;margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:var(--display);font-weight:700;letter-spacing:-.02em;
+    font-size:clamp(44px,8vw,86px);line-height:.96;margin:0;
+  }
+  .hero h1 .grad{
+    background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lead{
+    max-width:620px;margin:20px 0 0;color:var(--ink-soft);font-size:17px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:13.5px;color:var(--ink-soft);
+  }
+  .chip b{color:var(--ink);font-weight:600}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-grad)}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;background:rgba(244,243,249,.82);
+    backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{
+    font-size:14px;color:var(--muted);padding:8px 12px;border-radius:9px;
+    font-weight:500;transition:color .15s,background .15s;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--line-soft)}
+  .nav-links a.active{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+
+  /* ---------- TRACK TOGGLE ---------- */
+  .toggle{
+    display:inline-flex;background:var(--surface);border:1px solid var(--line);
+    border-radius:11px;padding:3px;gap:2px;flex-shrink:0;
+  }
+  .toggle button{
+    font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted);
+    border:0;background:transparent;padding:7px 16px;border-radius:8px;cursor:pointer;
+    transition:color .15s;
+  }
+  .toggle button[aria-selected="true"]{color:#fff;background:var(--accent-grad)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0}
+  .sec-head{margin-bottom:26px}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{
+    font-family:var(--display);font-weight:600;letter-spacing:-.015em;
+    font-size:clamp(26px,4vw,36px);margin:6px 0 0;
+  }
+  .sec-head p{color:var(--ink-soft);max-width:680px;margin:12px 0 0}
+
+  /* ---------- PREMESSE ---------- */
+  .prem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .prem{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;
+  }
+  .prem h3{
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 10px;font-weight:500;
+  }
+  .prem p{margin:0;color:var(--ink-soft);font-size:15px}
+  .prem p b{color:var(--ink)}
+
+  /* ---------- LEVELS RAIL ---------- */
+  .track-intro{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:34px;
+    padding-bottom:22px;border-bottom:1px solid var(--line);
+  }
+  .track-intro h3{font-family:var(--display);font-weight:600;font-size:24px;margin:0}
+  .track-intro span{color:var(--ink-soft);font-size:15px}
+
+  .levels{position:relative}
+  .levels::before{
+    content:"";position:absolute;left:27px;top:34px;bottom:34px;width:2px;
+    background:linear-gradient(180deg,var(--line) 0%,var(--accent-2) 50%,var(--line) 100%);
+    opacity:.5;
+  }
+  .level{position:relative;padding-left:76px;margin-bottom:26px}
+  .node{
+    position:absolute;left:0;top:0;width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:24px;
+    background:var(--surface);border:2px solid var(--line);color:var(--muted);z-index:2;
+  }
+  .level.is-target .node{background:var(--accent-grad);border-color:transparent;color:#fff;
+    box-shadow:0 10px 26px -10px rgba(139,47,224,.6)}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .level.is-target .card{border-color:transparent;box-shadow:0 0 0 2px var(--accent-2),var(--shadow)}
+  .card-head{
+    display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line-soft);
+  }
+  .card-head .lvl-label{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .card-head h4{font-family:var(--display);font-weight:600;font-size:19px;margin:0}
+  .target-badge{
+    margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    color:#fff;background:var(--accent-grad);padding:5px 11px;border-radius:999px;text-transform:uppercase;
+  }
+  .card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .col{padding:20px 24px}
+  .col + .col{border-left:1px solid var(--line-soft)}
+  .col h5{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 12px;font-weight:500;
+  }
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{position:relative;padding-left:18px;margin-bottom:9px;font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+  .col li:last-child{margin-bottom:0}
+  .col li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--accent-2);opacity:.55}
+  .col li b{color:var(--ink);font-weight:600}
+
+  .callout{margin:0 24px 20px;border-radius:12px;padding:15px 17px;font-size:14px}
+  .callout .k{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:6px;font-weight:500;
+  }
+  .callout.valid{background:var(--valid-bg);border:1px solid #e6d6f5;color:var(--ink-soft)}
+  .callout.valid .k{color:var(--accent-2)}
+  .callout.note{background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink)}
+  .callout.note .k{color:var(--note-ink);opacity:.8}
+
+  /* ---------- NOTE TRASVERSALI ---------- */
+  .notes-grid{display:grid;gap:16px}
+  .nt{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+  }
+  .nt .mk{
+    font-family:var(--mono);font-size:13px;color:#fff;background:var(--accent-grad);
+    width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:500;
+  }
+  .nt h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 8px}
+  .nt p{margin:0 0 8px;color:var(--ink-soft);font-size:15px}
+  .nt p:last-child{margin-bottom:0}
+  .nt b{color:var(--ink)}
+
+  /* ---------- FATTIBILITA ---------- */
+  .feas-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .feas{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+  .feas .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .feas .big{font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:-.02em;margin:8px 0 2px;line-height:1}
+  .feas .big small{font-size:18px;font-weight:600;color:var(--muted)}
+  .feas .sub{color:var(--ink-soft);font-size:14.5px;margin-top:10px}
+  .feas .split{display:flex;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .feas .split div{flex:1}
+  .feas .split .n{font-family:var(--display);font-weight:600;font-size:22px}
+  .feas .split .l{font-size:12.5px;color:var(--muted)}
+  .feas-foot{
+    margin-top:16px;background:var(--surface);border:1px dashed var(--note-line);
+    border-radius:var(--radius);padding:18px 22px;color:var(--note-ink);font-size:14.5px;
+  }
+  .feas-foot b{color:var(--ink)}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .fade.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:780px){
+    .prem-grid,.card-body,.feas-grid{grid-template-columns:1fr}
+    .col + .col{border-left:0;border-top:1px solid var(--line-soft)}
+    .nav-links{display:none}
+    .nav-inner{justify-content:space-between}
+  }
+  @media(max-width:520px){
+    .hero{padding:40px 0 28px}
+    section{padding:40px 0}
+    .level{padding-left:0}
+    .levels::before{display:none}
+    .node{position:relative;margin-bottom:12px;width:48px;height:48px;font-size:20px}
+    .nt{grid-template-columns:1fr;gap:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .fade{transition:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Percorso di formazione tecnica</p>
+    <h1><span class="grad">Angular</span></h1>
+    <p class="lead">Due percorsi paralleli — Junior e Senior — autogestiti in parallelo alle attività su progetti cliente. Traguardo comune: il <b>Livello&nbsp;2</b>.</p>
+    <div class="chips">
+      <span class="chip"><span class="dot"></span>Autogestito · mai a tempo pieno</span>
+      <span class="chip"><b>Ago/Set 2026</b> → <b>Fine Feb 2027</b></span>
+      <span class="chip">Orizzonte ~<b>5–6 mesi</b></span>
+      <span class="chip">Baseline <b>Angular 17</b> · standalone</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-links">
+      <a href="#premesse">Premesse</a>
+      <a href="#percorso">Percorso</a>
+      <a href="#note">Note trasversali</a>
+      <a href="#fattibilita">Fattibilità</a>
+    </div>
+    <div class="toggle" role="tablist" aria-label="Scegli il percorso">
+      <button role="tab" data-track="junior" aria-selected="true">Junior</button>
+      <button role="tab" data-track="senior" aria-selected="false">Senior</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="premesse">
+    <div class="sec-head">
+      <span class="sec-num">01 — Premesse e vincoli</span>
+      <h2>Le regole del gioco</h2>
+      <p>Formazione da ritagliare tra ore lavorative e tempo libero. Il carico reale è inferiore alle stime perché gran parte si esercita direttamente sul lavoro cliente.</p>
+    </div>
+    <div class="prem-grid">
+      <div class="prem">
+        <h3>Modalità</h3>
+        <p><b>Autogestita, nessun percorso a tempo pieno.</b> Si avanza tra ore ritagliate dal lavoro e tempo libero.</p>
+      </div>
+      <div class="prem">
+        <h3>Orizzonte</h3>
+        <p>Avvio indicativo <b>agosto/settembre 2026</b>, Livello 2 (target) <b>entro fine febbraio 2027</b> — circa 5–6 mesi di calendario.</p>
+      </div>
+      <div class="prem">
+        <h3>Baseline</h3>
+        <p><b>Angular 17</b>: prima versione in cui i componenti standalone diventano lo standard di default. Gli scostamenti sono trattati nel rischio di versione.</p>
+      </div>
+      <div class="prem">
+        <h3>Validazione</h3>
+        <p>La voce <b>«Come si valida»</b> compare solo dove esiste un passaggio formale. Altrove la crescita si osserva sul campo, senza esame puntuale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="percorso">
+    <div class="sec-head">
+      <span class="sec-num">02 — I livelli</span>
+      <h2>Il percorso, livello per livello</h2>
+      <p>Ogni livello descrive cosa si deve saper fare sul piano teorico e pratico. Il <b>Livello 2</b> è il traguardo; il Livello 3 è la crescita successiva.</p>
+    </div>
+
+    <div class="track-intro">
+      <h3 id="trackName">Percorso Junior</h3>
+      <span id="trackDesc">Target: Livello 2 — sviluppo autonomo di viste complete.</span>
+    </div>
+
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section id="note">
+    <div class="sec-head">
+      <span class="sec-num">03 — Note trasversali</span>
+      <h2>Ciò che vale per entrambi</h2>
+    </div>
+    <div class="notes-grid">
+      <div class="nt">
+        <div class="mk">≈</div>
+        <div>
+          <h3>Sovrapposizione Junior liv. 3 / Senior liv. 1</h3>
+          <p>RxJS avanzato e Signals compaiono in entrambi i percorsi, ma con profondità diversa: il junior impara a <b>usare</b> correttamente i pattern («sa applicare»); il senior valuta <b>quando adottarli</b> rispetto alle alternative e ne motiva il trade-off («sa scegliere e argomentare»).</p>
+          <p>È la differenza di profondità il criterio distintivo, non il semplice elenco degli argomenti.</p>
+        </div>
+      </div>
+      <div class="nt">
+        <div class="mk">!</div>
+        <div>
+          <h3>Rischio di disallineamento versione Angular</h3>
+          <p>Dare sempre <b>priorità a ciò che il progetto cliente consente di esercitare</b> davvero: riduce il carico e rende l'apprendimento immediatamente applicato.</p>
+          <p>Per i contenuti non praticabili sul cliente (Signals/standalone su progetti pre-17, interceptor funzionali su progetti con NgModules) prevedere una <b>sandbox personale o un piccolo progetto interno</b>.</p>
+          <p>Con pattern legacy (DI classica invece di <code>inject()</code>, NgModules invece di standalone) conviene conoscere entrambi gli approcci, ma <b>si valida sulla sintassi corrente</b> richiesta dalla baseline.</p>
+          <p>Questo scenario è un <b>aumento di carico atteso, non un'eccezione</b>: chi vi si trova può ragionevolmente necessitare di più tempo dedicato a parità di livello.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fattibilita">
+    <div class="sec-head">
+      <span class="sec-num">04 — Fattibilità</span>
+      <h2>Stime di massima — non checkpoint</h2>
+      <p>Cifre utili solo a valutare se il traguardo di fine febbraio 2027 è realistico con il tempo che si riesce davvero a ritagliare. Non ci sono scadenze intermedie.</p>
+    </div>
+    <div class="feas-grid">
+      <div class="feas">
+        <span class="tag">Junior → Livello 2</span>
+        <div class="big">60–80<small> ore</small></div>
+        <div class="sub">Carico complessivo indicativo tra teoria e pratica.</div>
+        <div class="split">
+          <div><div class="n">20–24</div><div class="l">settimane utili</div></div>
+          <div><div class="n">~3–4 h</div><div class="l">a settimana</div></div>
+        </div>
+      </div>
+      <div class="feas">
+        <span class="tag">Senior → Livello 2</span>
+        <div class="big">55–70<small> ore</small></div>
+        <div class="sub">Allineamento iniziale più il target vero e proprio.</div>
+        <div class="split">
+          <div><div class="n">15–20 h</div><div class="l">Liv. 1 · Signals / interceptor funzionali</div></div>
+          <div><div class="n">40–50 h</div><div class="l">Liv. 2 · state mgmt, performance, a11y</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="feas-foot">
+      <b>La variabile che più incide</b> è quanto il progetto cliente corrente sovrappone ai contenuti richiesti: minore è la sovrapposizione, maggiore è il tempo da recuperare fuori dal cliente (sandbox, PoC, progetti interni).
+    </div>
+  </section>
+
+</main>
+
+<footer>Percorsi di formazione tecnica · Angular — Junior &amp; Senior · target Livello 2</footer>
+
+<script>
+const DATA = {
+  junior: {
+    name: "Percorso Junior",
+    desc: "Target: Livello 2 — sviluppo autonomo di viste complete.",
+    target: 2,
+    levels: [
+      {
+        n: 1, title: "Fondamenta",
+        teorico: [
+          "<b>TypeScript per Angular</b>: tipi, interfacce, decorator",
+          "Componenti e template: interpolazione, property/event binding, direttive strutturali (@if/@for)",
+          "Input/Output e comunicazione padre-figlio",
+          "Angular CLI: struttura progetto, generazione componenti, build e serve"
+        ],
+        pratico: [
+          "Implementa componenti di presentazione e form template-driven semplici",
+          "Applica lo styling secondo il design system del progetto",
+          "Corregge bug puntuali su componenti esistenti, con supervisione"
+        ],
+        valida: null,
+        nota: "Se il progetto cliente usa una versione precedente alla 17, @if/@for potrebbero non essere disponibili: si esercita l'equivalente *ngIf / *ngFor."
+      },
+      {
+        n: 2, title: "Autonomia sulle viste",
+        teorico: [
+          "<b>Dependency Injection</b>: providedIn e gerarchia degli injector",
+          "<b>Routing</b>: route parametriche, lazy loading, guardie (CanActivate)",
+          "<b>Reactive Forms</b>: FormGroup, FormArray e validatori (inclusi cross-field)",
+          "<b>HttpClient</b> e interceptor (auth token, error handling)",
+          "<b>RxJS di base</b>: Observable, map/filter/switchMap, subscribe/unsubscribe e async pipe",
+          "Content projection (ng-content) per componenti riusabili semplici",
+          "Testing: TestBed, unit test di componenti e servizi con Jasmine/Jest"
+        ],
+        pratico: [
+          "Sviluppa in autonomia viste complete: routing + form + chiamate API",
+          "Gestisce correttamente le sottoscrizioni ed evita memory leak",
+          "Scrive unit test sui componenti sviluppati"
+        ],
+        valida: "Segue il bootcamp sulla tecnologia e supera un breve colloquio con il referente di tecnologia.",
+        nota: "In colloquio pesano di più DI, routing, reactive forms, RxJS e HttpClient. Interceptor, FormArray/cross-field e TestBed sui componenti si consolidano spesso lavorando sul cliente dopo il passaggio di livello, senza bloccare la validazione se ancora acerbi."
+      },
+      {
+        n: 3, title: "Componenti complessi e ottimizzazione",
+        teorico: [
+          "<b>RxJS avanzato</b>: combinazione di stream, gestione errori, higher-order observables",
+          "<b>Signals</b>: signal, computed, effect e interoperabilità con RxJS",
+          "Change detection: OnPush, cause di re-render, trackBy",
+          "Lazy loading avanzato e preloading strategy",
+          "Direttive personalizzate (attribute directives)"
+        ],
+        pratico: [
+          "Realizza componenti complessi riusabili (tabelle, wizard, componenti condivisi)",
+          "Ottimizza una vista lenta misurando con DevTools / Angular DevTools",
+          "Rifattorizza flussi RxJS problematici con supporto del senior"
+        ],
+        valida: null,
+        nota: "Rientra nella baseline assunta (Angular 17+). Su progetti cliente ancora su versioni precedenti va esercitato su sandbox personale o su un progetto interno."
+      }
+    ]
+  },
+  senior: {
+    name: "Percorso Senior",
+    desc: "Target: Livello 2 — stato condiviso, performance e accessibilità in autonomia.",
+    target: 2,
+    levels: [
+      {
+        n: 1, title: "Allineamento alla sintassi corrente",
+        teorico: [
+          "<b>Signals</b>: signal, computed, effect e criteri di adozione rispetto a RxJS",
+          "Standalone components e interceptor funzionali (sintassi corrente)",
+          "Sicurezza di base: sanitizzazione automatica di Angular, uso consapevole di bypassSecurityTrust*, gestione sicura dei token"
+        ],
+        pratico: [
+          "Applica Signals in almeno una feature reale (o in una sandbox, se il cliente non lo consente)",
+          "Migra un pattern RxJS esistente a Signals dove sensato",
+          "Adotta interceptor funzionali in un caso reale o in una PoC"
+        ],
+        valida: null,
+        nota: "Se il progetto cliente è su una versione precedente alla 17, questi contenuti non sono esercitabili sul cliente: prevedere sandbox o PoC personale, con carico aggiuntivo."
+      },
+      {
+        n: 2, title: "Stato, performance, accessibilità",
+        teorico: [
+          "<b>State management applicato</b>: NgRx oppure store basato su Signals, selettori, effetti",
+          "<b>Performance</b>: OnPush, trackBy, lazy loading, analisi del bundle",
+          "<b>Accessibilità di base</b>: contrasto, focus, ARIA sui componenti sviluppati",
+          "Testing di servizi, store e componenti (Jasmine/Jest, TestBed)"
+        ],
+        pratico: [
+          "Introduce/gestisce lo stato condiviso di un'area dell'app in autonomia",
+          "Ottimizza una vista lenta con misurazioni (DevTools) prima/dopo",
+          "Verifica l'accessibilità delle proprie feature con audit (axe/Lighthouse)"
+        ],
+        valida: "Una tra: colloquio tecnico con parte teorica e live coding; bootcamp dedicato ai senior con verifica pratica finale; realizzazione di una PoC vicina al contesto Lipari. Da concordare col referente di tecnologia — il solo webinar non è sufficiente come validazione.",
+        nota: "Se il cliente non richiede uno state management strutturato, prevedere una PoC o un modulo interno dedicato: altrimenti manca l'unico contesto pratico utile per validare il livello."
+      },
+      {
+        n: 3, title: "Architettura e leadership tecnica",
+        teorico: [
+          "Strutturazione dell'app: organizzazione per feature, componenti condivisi, convenzioni",
+          "Trade-off pratici: quando estrarre una libreria, standalone components, dove collocare lo stato",
+          "Linting, quality gate frontend e igiene del codice del team",
+          "Documentazione e governance dei componenti condivisi (es. Storybook, cataloghi di design system)"
+        ],
+        pratico: [
+          "Imposta la struttura di nuove feature/sezioni dell'app (scaffolding, convenzioni)",
+          "Fa review sistematica delle PR e affianca i junior",
+          "Propone e motiva scelte tecniche con brevi ADR condivisi col team",
+          "Documenta i componenti condivisi che introduce"
+        ],
+        valida: null,
+        nota: "Competenze trasversali di organizzazione e leadership tecnica, indipendenti dalla versione Angular usata dal cliente. Matura nel tempo tramite mentoring continuo, non con un esame puntuale."
+      }
+    ]
+  }
+};
+
+const esc = s => s; // content is trusted/authored
+function renderTrack(key){
+  const t = DATA[key];
+  document.getElementById('trackName').textContent = t.name;
+  document.getElementById('trackDesc').textContent = t.desc;
+  const wrap = document.getElementById('levels');
+  wrap.innerHTML = t.levels.map(lv => {
+    const isTarget = lv.n === t.target;
+    const li = arr => arr.map(x => `<li>${x}</li>`).join('');
+    const valida = lv.valida ? `
+      <div class="callout valid"><span class="k">Come si valida</span>${lv.valida}</div>` : '';
+    const nota = lv.nota ? `
+      <div class="callout note"><span class="k">Nota</span>${lv.nota}</div>` : '';
+    return `
+    <div class="level ${isTarget ? 'is-target' : ''}">
+      <div class="node">${lv.n}</div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="lvl-label">Livello ${lv.n}</span>
+            <h4>${lv.title}</h4>
+          </div>
+          ${isTarget ? '<span class="target-badge">Target</span>' : ''}
+        </div>
+        <div class="card-body">
+          <div class="col"><h5>Teorico</h5><ul>${li(lv.teorico)}</ul></div>
+          <div class="col"><h5>Pratico</h5><ul>${li(lv.pratico)}</ul></div>
+        </div>
+        ${valida}${nota}
+      </div>
+    </div>`;
+  }).join('');
+  observeFades();
+}
+
+/* track toggle */
+const tabs = document.querySelectorAll('.toggle button');
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+  renderTrack(btn.dataset.track);
+}));
+
+/* scroll reveal */
+let io;
+function observeFades(){
+  if(!io){
+    io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    }, {threshold:.12});
+  }
+  document.querySelectorAll('.level:not(.fade), .prem:not(.fade), .nt:not(.fade), .feas:not(.fade)')
+    .forEach(el => { el.classList.add('fade'); io.observe(el); });
+}
+
+/* scrollspy */
+const navLinks = [...document.querySelectorAll('.nav-links a')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const id = '#' + e.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => s && spy.observe(s));
+
+renderTrack('junior');
+</script>
+</body>
+</html>
