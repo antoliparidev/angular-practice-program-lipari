@@ -386,12 +386,17 @@ const DATA = {
       {
         n: 1, title: "Fondamenta",
         teorico: [
+          "<b>JavaScript moderno</b>: let/const e scope, arrow function, template literal",
+          "Destructuring e operatori spread/rest",
+          "Metodi di array e oggetti: map, filter, reduce, find",
           "<b>TypeScript per Angular</b>: tipi, interfacce, decorator",
           "Componenti e template: interpolazione, property/event binding, direttive strutturali (@if/@for)",
           "Input/Output e comunicazione padre-figlio",
           "Angular CLI: struttura progetto, generazione componenti, build e serve"
         ],
         pratico: [
+          "Scrive codice più conciso e leggibile con arrow function, destructuring e spread/rest",
+          "Manipola collezioni di dati con map/filter/reduce/find invece di cicli espliciti",
           "Implementa componenti di presentazione e form template-driven semplici",
           "Applica lo styling secondo il design system del progetto",
           "Corregge bug puntuali su componenti esistenti, con supervisione"
@@ -402,35 +407,45 @@ const DATA = {
       {
         n: 2, title: "Autonomia sulle viste",
         teorico: [
+          "<b>Asincronia in JavaScript</b>: Promise, async/await, event loop (concetto)",
+          "Reference vs value, shallow vs deep copy",
+          "Optional chaining (?.) e nullish coalescing (??)",
+          "Moduli ES: import/export",
           "<b>Dependency Injection</b>: providedIn e gerarchia degli injector",
           "<b>Routing</b>: route parametriche, lazy loading, guardie (CanActivate)",
-          "<b>Reactive Forms</b>: FormGroup, FormArray e validatori (inclusi cross-field)",
-          "<b>HttpClient</b> e interceptor (auth token, error handling)",
-          "<b>RxJS di base</b>: Observable, map/filter/switchMap, subscribe/unsubscribe e async pipe",
-          "Content projection (ng-content) per componenti riusabili semplici",
-          "Testing: TestBed, unit test di componenti e servizi con Jasmine/Jest"
+          "<b>Reactive Forms</b>: FormGroup e validatori di base (sync/async)",
+          "<b>HttpClient</b>: utilizzo di base per tutti metodi HTTP",
+          "<b>RxJS di base</b>: Observable, subscribe/unsubscribe e async pipe",
+          "Content projection (ng-content) per componenti riusabili semplici"
         ],
         pratico: [
+          "Gestisce chiamate asincrone con async/await e Promise, evitando callback annidate",
+          "Applica optional chaining e nullish coalescing per accessi sicuri ai dati",
+          "Distingue reference vs value nella gestione dello stato, evitando mutazioni indesiderate",
           "Sviluppa in autonomia viste complete: routing + form + chiamate API",
-          "Gestisce correttamente le sottoscrizioni ed evita memory leak",
-          "Scrive unit test sui componenti sviluppati"
+          "Gestisce correttamente le sottoscrizioni ed evita memory leak"
         ],
         valida: "Segue il bootcamp sulla tecnologia e supera un breve colloquio con il referente di tecnologia.",
-        nota: "In colloquio pesano di più DI, routing, reactive forms, RxJS e HttpClient. Interceptor, FormArray/cross-field e TestBed sui componenti si consolidano spesso lavorando sul cliente dopo il passaggio di livello, senza bloccare la validazione se ancora acerbi."
+        nota: "In colloquio pesano di più DI, routing, reactive forms di base, RxJS e HttpClient. Interceptor, FormArray, validatori cross-field e testing più strutturato si approfondiscono al Livello 3."
       },
       {
         n: 3, title: "Componenti complessi e ottimizzazione",
         teorico: [
-          "<b>RxJS avanzato</b>: combinazione di stream, gestione errori, higher-order observables",
+          "<b>RxJS avanzato</b>: combinazione di stream (map/filter/switchMap e affini), gestione errori, higher-order observables",
+          "<b>Interceptor HttpClient</b>: auth token e gestione centralizzata degli errori",
+          "<b>Reactive Forms avanzati</b>: FormArray e validatori cross-field",
           "<b>Signals</b>: signal, computed, effect e interoperabilità con RxJS",
           "Change detection: OnPush, cause di re-render, trackBy",
           "Lazy loading avanzato e preloading strategy",
-          "Direttive personalizzate (attribute directives)"
+          "Direttive personalizzate (attribute directives)",
+          "Testing: TestBed, unit test di componenti, servizi e flussi RxJS con Jasmine/Jest"
         ],
         pratico: [
           "Realizza componenti complessi riusabili (tabelle, wizard, componenti condivisi)",
+          "Implementa interceptor HTTP per auth token ed error handling centralizzato",
           "Ottimizza una vista lenta misurando con DevTools / Angular DevTools",
-          "Rifattorizza flussi RxJS problematici con supporto del senior"
+          "Rifattorizza flussi RxJS problematici con supporto del senior",
+          "Scrive unit test su componenti e servizi sviluppati, incluso il testing di flussi RxJS"
         ],
         valida: null,
         nota: "Rientra nella baseline assunta (Angular 17+). Su progetti cliente ancora su versioni precedenti va esercitato su sandbox personale o su un progetto interno."
