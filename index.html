@@ -172,6 +172,19 @@
   .col li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--accent-2);opacity:.55}
   .col li b{color:var(--ink);font-weight:600}
 
+  .topic-link{
+    color:var(--ink);
+    text-decoration:underline;
+    text-decoration-color:rgba(123,47,224,.45);
+    text-underline-offset:3px;
+    font-weight:600;
+    transition:color .15s,text-decoration-color .15s;
+  }
+  .topic-link:hover{
+    color:var(--accent);
+    text-decoration-color:var(--accent);
+  }
+
   .callout{margin:0 24px 20px;border-radius:12px;padding:15px 17px;font-size:14px}
   .callout .k{
     display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
@@ -495,18 +508,397 @@ const DATA = {
 };
 
 const esc = s => s; // content is trusted/authored
+const DOC_LINKS_BY_LEVEL = {
+  'junior-base': [
+    { label: 'Angular Overview', href: 'https://angular.dev/overview' },
+    { label: 'Angular Essentials', href: 'https://angular.dev/essentials' },
+    { label: 'Angular Tutorials', href: 'https://angular.dev/tutorials' },
+    { label: 'Angular CLI', href: 'https://angular.dev/tools/cli' },
+    { label: 'Angular API Reference', href: 'https://angular.dev/api' },
+    { label: 'Workspace Configuration', href: 'https://angular.dev/reference/configs/workspace-config' },
+    { label: 'Angular Project Configuration', href: 'https://angular.dev/reference/configs' },
+    { label: 'Component Fundamentals', href: 'https://angular.dev/guide/components' },
+    { label: 'Component Lifecycle', href: 'https://angular.dev/guide/components/lifecycle' },
+    { label: 'Component Inputs', href: 'https://angular.dev/guide/components/inputs' },
+    { label: 'Component Outputs', href: 'https://angular.dev/guide/components/outputs' },
+    { label: 'Content Projection', href: 'https://angular.dev/guide/components/content-projection' },
+    { label: 'Component Queries', href: 'https://angular.dev/guide/components/queries' },
+    { label: 'Programmatic / Dynamic Component Rendering', href: 'https://angular.dev/guide/components/programmatic-rendering' },
+    { label: 'Angular Templates', href: 'https://angular.dev/guide/templates' },
+    { label: 'Template Binding', href: 'https://angular.dev/guide/templates/binding' },
+    { label: 'Event Listeners', href: 'https://angular.dev/guide/templates/event-listeners' },
+    { label: 'Two-way Binding', href: 'https://angular.dev/guide/templates/two-way-binding' },
+    { label: 'Control Flow', href: 'https://angular.dev/guide/templates/control-flow' },
+    { label: 'Template Variables', href: 'https://angular.dev/guide/templates/variables' },
+    { label: 'Template Expressions', href: 'https://angular.dev/guide/templates/expression-syntax' },
+    { label: 'Pipes', href: 'https://angular.dev/guide/templates/pipes' },
+    { label: 'Built-in Directives', href: 'https://angular.dev/guide/directives' },
+    { label: 'Attribute Directives', href: 'https://angular.dev/guide/directives/attribute-directives' },
+    { label: 'Signals Overview', href: 'https://angular.dev/guide/signals' },
+    { label: 'Writable Signals', href: 'https://angular.dev/guide/signals#writable-signals' },
+    { label: 'Computed Signals', href: 'https://angular.dev/guide/signals#computed-signals' },
+    { label: 'Effects', href: 'https://angular.dev/guide/signals#effects' },
+    { label: 'Dependency Injection', href: 'https://angular.dev/guide/di' },
+    { label: 'Creating and Using Services', href: 'https://angular.dev/guide/di/creating-and-using-services' },
+    { label: 'inject()', href: 'https://angular.dev/api/core/inject' },
+    { label: 'Injection Context', href: 'https://angular.dev/guide/di/dependency-injection-context' },
+    { label: 'Dependency Providers', href: 'https://angular.dev/guide/di/defining-dependency-providers' },
+    { label: 'InjectionToken', href: 'https://angular.dev/api/core/InjectionToken' },
+    { label: 'Hierarchical Injectors', href: 'https://angular.dev/guide/di/hierarchical-dependency-injection' },
+    { label: 'Angular Routing', href: 'https://angular.dev/guide/routing' },
+    { label: 'Define Routes', href: 'https://angular.dev/guide/routing/define-routes' },
+    { label: 'Navigate to Routes', href: 'https://angular.dev/guide/routing/navigate-to-routes' },
+    { label: 'Read Route State', href: 'https://angular.dev/guide/routing/read-route-state' },
+    { label: 'Redirecting Routes', href: 'https://angular.dev/guide/routing/redirecting-routes' },
+    { label: 'Angular Forms Overview', href: 'https://angular.dev/guide/forms' },
+    { label: 'Reactive Forms', href: 'https://angular.dev/guide/forms/reactive-forms' },
+    { label: 'Template-driven Forms', href: 'https://angular.dev/guide/forms/template-driven-forms' },
+    { label: 'Form Validation', href: 'https://angular.dev/guide/forms/form-validation' },
+    { label: 'FormControl', href: 'https://angular.dev/api/forms/FormControl' },
+    { label: 'FormGroup', href: 'https://angular.dev/api/forms/FormGroup' },
+    { label: 'FormArray', href: 'https://angular.dev/api/forms/FormArray' },
+    { label: 'HTTP Client', href: 'https://angular.dev/guide/http' },
+    { label: 'HTTP Client Setup', href: 'https://angular.dev/guide/http/setup' },
+    { label: 'Making HTTP Requests', href: 'https://angular.dev/guide/http/making-requests' },
+    { label: 'HTTP Error Handling', href: 'https://angular.dev/guide/http/making-requests#handling-request-failure' },
+    { label: 'HTTP Interceptors', href: 'https://angular.dev/guide/http/interceptors' },
+    { label: 'Angular Animations', href: 'https://angular.dev/guide/animations' },
+    { label: 'Angular Animations with CSS', href: 'https://angular.dev/guide/animations/css' }
+  ],
+  'junior-advanced': [
+    { label: 'RxJS Interop with Angular', href: 'https://angular.dev/ecosystem/rxjs-interop' },
+    { label: 'toSignal()', href: 'https://angular.dev/ecosystem/rxjs-interop/to-signal' },
+    { label: 'toObservable()', href: 'https://angular.dev/ecosystem/rxjs-interop/to-observable' },
+    { label: 'takeUntilDestroyed()', href: 'https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed' },
+    { label: 'Output Interop', href: 'https://angular.dev/ecosystem/rxjs-interop/output-interop' },
+    { label: 'Signal Inputs', href: 'https://angular.dev/guide/components/inputs' },
+    { label: 'Signal Outputs', href: 'https://angular.dev/guide/components/outputs' },
+    { label: 'Model Inputs', href: 'https://angular.dev/guide/components/inputs#model-inputs' },
+    { label: 'linkedSignal()', href: 'https://angular.dev/guide/signals/linked-signal' },
+    { label: 'resource()', href: 'https://angular.dev/guide/signals/resource' },
+    { label: 'Dynamic Forms', href: 'https://angular.dev/guide/forms/dynamic-forms' },
+    { label: 'Custom Form Controls', href: 'https://angular.dev/api/forms/ControlValueAccessor' },
+    { label: 'Custom Validators', href: 'https://angular.dev/guide/forms/form-validation' },
+    { label: 'Async Validators', href: 'https://angular.dev/guide/forms/form-validation' },
+    { label: 'Route Guards', href: 'https://angular.dev/guide/routing/route-guards' },
+    { label: 'CanActivate', href: 'https://angular.dev/api/router/CanActivate' },
+    { label: 'CanDeactivate', href: 'https://angular.dev/api/router/CanDeactivate' },
+    { label: 'CanMatch', href: 'https://angular.dev/api/router/CanMatch' },
+    { label: 'Route Resolvers', href: 'https://angular.dev/guide/routing/data-resolvers' },
+    { label: 'Lazy Loading Routes', href: 'https://angular.dev/guide/routing/common-router-tasks' },
+    { label: 'Route-level Providers', href: 'https://angular.dev/guide/routing/define-routes' },
+    { label: 'Functional Interceptors', href: 'https://angular.dev/guide/http/interceptors' },
+    { label: 'HTTP Request Lifecycle', href: 'https://angular.dev/guide/http/interceptors' },
+    { label: 'Angular Security Fundamentals', href: 'https://angular.dev/best-practices/security' },
+    { label: 'Sanitization', href: 'https://angular.dev/best-practices/security#sanitization-and-security-contexts' },
+    { label: 'DomSanitizer', href: 'https://angular.dev/api/platform-browser/DomSanitizer' },
+    { label: 'Animation Transitions', href: 'https://angular.dev/guide/animations' }
+  ],
+  'senior-base': [
+    { label: 'Angular Architecture', href: 'https://angular.dev/essentials/architecture' },
+    { label: 'Standalone Components', href: 'https://angular.dev/guide/components' },
+    { label: 'Standalone Migration', href: 'https://angular.dev/reference/migrations/standalone' },
+    { label: 'Change Detection', href: 'https://angular.dev/best-practices/skipping-subtrees' },
+    { label: 'OnPush Change Detection', href: 'https://angular.dev/best-practices/skipping-subtrees' },
+    { label: 'Signals and Change Detection', href: 'https://angular.dev/guide/signals' },
+    { label: 'Zoneless Angular', href: 'https://angular.dev/guide/zoneless' },
+    { label: 'Angular Performance', href: 'https://angular.dev/best-practices/performance' },
+    { label: 'Deferred Loading', href: 'https://angular.dev/guide/templates/defer' },
+    { label: 'Defer Triggers', href: 'https://angular.dev/guide/templates/defer#defer-block-triggers' },
+    { label: 'Image Optimization', href: 'https://angular.dev/guide/image-optimization' },
+    { label: 'Server-Side Rendering (SSR)', href: 'https://angular.dev/guide/ssr' },
+    { label: 'Hydration', href: 'https://angular.dev/guide/hydration' },
+    { label: 'Incremental Hydration', href: 'https://angular.dev/guide/incremental-hydration' },
+    { label: 'Angular Testing', href: 'https://angular.dev/guide/testing' },
+    { label: 'Component Testing', href: 'https://angular.dev/guide/testing/components-basics' },
+    { label: 'Service Testing', href: 'https://angular.dev/guide/testing/services' },
+    { label: 'HTTP Testing', href: 'https://angular.dev/guide/http/testing' },
+    { label: 'Router Testing', href: 'https://angular.dev/guide/routing/testing' },
+    { label: 'Component Harnesses', href: 'https://angular.dev/guide/testing/using-component-harnesses' },
+    { label: 'Angular Libraries', href: 'https://angular.dev/tools/libraries' },
+    { label: 'Creating Angular Libraries', href: 'https://angular.dev/tools/libraries/creating-libraries' },
+    { label: 'Library Public API', href: 'https://angular.dev/tools/libraries/creating-libraries#public-api' },
+    { label: 'Publishing Angular Libraries', href: 'https://angular.dev/tools/libraries/creating-libraries#publishing-your-library' },
+    { label: 'Library Versioning', href: 'https://angular.dev/tools/libraries/creating-libraries#managing-library-versions' },
+    { label: 'Library Dependencies', href: 'https://angular.dev/tools/libraries/creating-libraries#managing-library-dependencies' },
+    { label: 'Angular Package Format', href: 'https://angular.dev/tools/libraries/creating-libraries' },
+    { label: 'Environment Configuration', href: 'https://angular.dev/tools/cli/environments' },
+    { label: 'Runtime Configuration', href: 'https://angular.dev/guide/di' },
+    { label: 'provideAppInitializer()', href: 'https://angular.dev/api/core/provideAppInitializer' },
+    { label: 'APP_INITIALIZER', href: 'https://angular.dev/api/core/APP_INITIALIZER' },
+    { label: 'Injection Tokens for Configuration', href: 'https://angular.dev/api/core/InjectionToken' },
+    { label: 'Extended Diagnostics', href: 'https://angular.dev/extended-diagnostics' },
+    { label: 'Angular Error Encyclopedia', href: 'https://angular.dev/errors' }
+  ],
+  'senior-advanced': [
+    { label: 'Advanced Dependency Injection', href: 'https://angular.dev/guide/di' },
+    { label: 'Environment Injectors', href: 'https://angular.dev/guide/di/hierarchical-dependency-injection' },
+    { label: 'Provider Configuration', href: 'https://angular.dev/guide/di/defining-dependency-providers' },
+    { label: 'Advanced Signals', href: 'https://angular.dev/guide/signals' },
+    { label: 'Signal Graph and Reactivity', href: 'https://angular.dev/guide/signals' },
+    { label: 'Signal ↔ Observable Interoperability', href: 'https://angular.dev/ecosystem/rxjs-interop' },
+    { label: 'Advanced Change Detection', href: 'https://angular.dev/best-practices/skipping-subtrees' },
+    { label: 'Zoneless Architecture', href: 'https://angular.dev/guide/zoneless' },
+    { label: 'Performance Optimization', href: 'https://angular.dev/best-practices/performance' },
+    { label: 'Deferrable Views', href: 'https://angular.dev/guide/templates/defer' },
+    { label: 'SSR Architecture', href: 'https://angular.dev/guide/ssr' },
+    { label: 'Hydration Architecture', href: 'https://angular.dev/guide/hydration' },
+    { label: 'Angular Server Routes', href: 'https://angular.dev/guide/ssr' },
+    { label: 'Angular Libraries Architecture', href: 'https://angular.dev/tools/libraries' },
+    { label: 'Library Architecture', href: 'https://angular.dev/tools/libraries/creating-libraries' },
+    { label: 'Public API Design', href: 'https://angular.dev/tools/libraries/creating-libraries#public-api' },
+    { label: 'Library Dependency Management', href: 'https://angular.dev/tools/libraries/creating-libraries#managing-library-dependencies' },
+    { label: 'Angular Schematics', href: 'https://angular.dev/tools/cli/schematics' },
+    { label: 'Custom Schematics', href: 'https://angular.dev/tools/cli/schematics' },
+    { label: 'Angular CLI Builders', href: 'https://angular.dev/tools/cli/cli-builder' },
+    { label: 'Angular Build System', href: 'https://angular.dev/tools/cli/build' },
+    { label: 'Angular Deployment', href: 'https://angular.dev/tools/cli/deployment' },
+    { label: 'Angular Update Guide', href: 'https://angular.dev/update-guide' },
+    { label: 'Angular Migrations', href: 'https://angular.dev/reference/migrations' },
+    { label: 'Angular Versioning and Releases', href: 'https://angular.dev/reference/releases' },
+    { label: 'Angular DevTools', href: 'https://angular.dev/tools/devtools' },
+    { label: 'Angular Security Architecture', href: 'https://angular.dev/best-practices/security' },
+    { label: 'Content Security Policy (CSP)', href: 'https://angular.dev/best-practices/security#content-security-policy' },
+    { label: 'Trusted Types', href: 'https://angular.dev/best-practices/security#trusted-types' },
+    { label: 'Sanitization and Security Contexts', href: 'https://angular.dev/best-practices/security#sanitization-and-security-contexts' }
+  ]
+};
+
+const TOPIC_ALIASES = [
+  { label: 'TypeScript per Angular', href: 'https://angular.dev/reference/configs/typescript-configuration' },
+  { label: 'Componenti e template', href: 'https://angular.dev/guide/components' },
+  { label: '@if/@for', href: 'https://angular.dev/guide/templates/control-flow' },
+  { label: '@if', href: 'https://angular.dev/guide/templates/control-flow' },
+  { label: '@for', href: 'https://angular.dev/guide/templates/control-flow' },
+  { label: '@switch', href: 'https://angular.dev/guide/templates/control-flow' },
+  { label: 'Input/Output', href: 'https://angular.dev/guide/components/inputs' },
+  { label: 'HttpClient', href: 'https://angular.dev/guide/http' },
+  { label: 'RxJS di base', href: 'https://angular.dev/ecosystem/rxjs-interop' },
+  { label: 'RxJS avanzato', href: 'https://angular.dev/ecosystem/rxjs-interop' },
+  { label: 'ng-content', href: 'https://angular.dev/guide/components/content-projection' },
+  { label: 'OnPush', href: 'https://angular.dev/best-practices/skipping-subtrees#using-onpush' },
+  { label: 'trackBy', href: 'https://angular.dev/guide/templates/control-flow#why-is-track-in-for-blocks-important' },
+  { label: 'lazy loading', href: 'https://angular.dev/guide/routing/loading-strategies' },
+  { label: 'Direttive personalizzate', href: 'https://angular.dev/guide/directives/attribute-directives' },
+  { label: 'interceptor funzionali', href: 'https://angular.dev/guide/http/interceptors' },
+  { label: 'Sicurezza di base', href: 'https://angular.dev/best-practices/security' },
+  { label: 'bypassSecurityTrust*', href: 'https://angular.dev/best-practices/security#trusting-safe-values' },
+  { label: 'Accessibilità di base', href: 'https://angular.dev/best-practices/a11y' },
+  { label: 'ARIA', href: 'https://angular.dev/best-practices/a11y#aria-attributes-and-properties' },
+  { label: 'NgModules', href: 'https://angular.dev/guide/ngmodules/overview' }
+];
+
+function mergeLinks(...groups){
+  const seen = new Set();
+  const merged = [];
+  groups.flat().forEach(item => {
+    const k = `${item.label}@@${item.href}`;
+    if(!seen.has(k)){
+      seen.add(k);
+      merged.push(item);
+    }
+  });
+  return merged.sort((a, b) => b.label.length - a.label.length);
+}
+
+function getTrackLinks(trackKey, levelNumber){
+  if(trackKey === 'junior'){
+    return levelNumber >= 3
+      ? mergeLinks(DOC_LINKS_BY_LEVEL['junior-base'], DOC_LINKS_BY_LEVEL['junior-advanced'], TOPIC_ALIASES)
+      : mergeLinks(DOC_LINKS_BY_LEVEL['junior-base'], TOPIC_ALIASES);
+  }
+  return levelNumber >= 3
+    ? mergeLinks(DOC_LINKS_BY_LEVEL['senior-base'], DOC_LINKS_BY_LEVEL['senior-advanced'], TOPIC_ALIASES)
+    : mergeLinks(DOC_LINKS_BY_LEVEL['senior-base'], TOPIC_ALIASES);
+}
+
+const LEVEL_DOC_LABELS = {
+  'junior-1': [
+    'Angular Overview',
+    'Angular Essentials',
+    'Angular Tutorials',
+    'Angular CLI',
+    'Angular API Reference',
+    'Workspace Configuration',
+    'Angular Project Configuration',
+    'Component Fundamentals',
+    'Angular Templates',
+    'Control Flow',
+    'Template Binding',
+    'Dependency Injection'
+  ],
+  'junior-2': [
+    'Angular Routing',
+    'Define Routes',
+    'Read Route State',
+    'Reactive Forms',
+    'Form Validation',
+    'HTTP Client',
+    'Making HTTP Requests',
+    'HTTP Error Handling',
+    'HTTP Interceptors',
+    'Angular Testing'
+  ],
+  'junior-3': [
+    'RxJS Interop with Angular',
+    'toSignal()',
+    'toObservable()',
+    'takeUntilDestroyed()',
+    'linkedSignal()',
+    'resource()',
+    'Dynamic Forms',
+    'Route Guards',
+    'Functional Interceptors',
+    'Angular Security Fundamentals',
+    'Sanitization',
+    'DomSanitizer'
+  ],
+  'senior-1': [
+    'Angular Architecture',
+    'Standalone Components',
+    'Standalone Migration',
+    'Change Detection',
+    'OnPush Change Detection',
+    'Signals and Change Detection',
+    'Zoneless Angular',
+    'Environment Configuration',
+    'Runtime Configuration',
+    'Injection Tokens for Configuration'
+  ],
+  'senior-2': [
+    'Angular Performance',
+    'Deferred Loading',
+    'Defer Triggers',
+    'Server-Side Rendering (SSR)',
+    'Hydration',
+    'Incremental Hydration',
+    'Angular Testing',
+    'HTTP Testing',
+    'Router Testing',
+    'Component Harnesses',
+    'Image Optimization'
+  ],
+  'senior-3': [
+    'Angular Libraries Architecture',
+    'Library Architecture',
+    'Public API Design',
+    'Library Dependency Management',
+    'Angular CLI Builders',
+    'Angular Build System',
+    'Angular Deployment',
+    'Angular Migrations',
+    'Angular Versioning and Releases',
+    'Extended Diagnostics',
+    'Angular Error Encyclopedia',
+    'Angular Security Architecture',
+    'Content Security Policy (CSP)',
+    'Trusted Types'
+  ]
+};
+
+const LEVEL_PRACTICO_INTEGRATIONS = {
+  'junior-1': [
+    'Configura un mini-progetto con Angular CLI e verifica la Workspace Configuration.',
+    'Costruisce un componente con Component Inputs, Component Outputs e Template Binding.',
+    'Applica Control Flow (@if/@for) e valida il risultato con Angular Tutorials.'
+  ],
+  'junior-2': [
+    'Implementa una feature con Angular Routing (Define Routes, Navigate to Routes, Read Route State).',
+    'Sviluppa un form completo con Reactive Forms, FormGroup e Form Validation.',
+    'Integra una chiamata HTTP Client con gestione errore e HTTP Interceptors.'
+  ],
+  'junior-3': [
+    'Converte un flusso RxJS con toSignal() e toObservable() usando RxJS Interop with Angular.',
+    'Implementa Dynamic Forms con validazioni asincrone e Custom Validators.',
+    'Protegge una rotta con Route Guards e risoluzione dati tramite Route Resolvers.'
+  ],
+  'senior-1': [
+    'Esegue una migrazione mirata a Standalone Components in una feature esistente.',
+    'Riduce i ricalcoli con OnPush Change Detection e verifica il comportamento di Signals and Change Detection.',
+    'Predispone una Runtime Configuration con Injection Tokens for Configuration.'
+  ],
+  'senior-2': [
+    'Misura e ottimizza performance usando Deferred Loading e Image Optimization.',
+    'Configura una pipeline SSR con Hydration e verifica i tempi percepiti.',
+    'Completa test end-to-end di modulo con Component Testing, HTTP Testing e Router Testing.'
+  ],
+  'senior-3': [
+    'Progetta una libreria interna con Public API Design e regole di Library Dependency Management.',
+    'Automatizza uno step di build con Angular CLI Builders o schematics dedicati.',
+    'Conduce un hardening di sicurezza con Content Security Policy (CSP), Trusted Types e Extended Diagnostics.'
+  ]
+};
+
+function enrichTeoricoItems(trackKey, levelNumber, teoricoItems){
+  const key = `${trackKey}-${levelNumber}`;
+  const expected = LEVEL_DOC_LABELS[key] || [];
+  const out = [...teoricoItems];
+  expected.forEach(label => {
+    const alreadyPresent = out.some(item => item.includes(label));
+    if(!alreadyPresent){
+      out.push(`<b>${label}</b>`);
+    }
+  });
+  return out;
+}
+
+function enrichPraticoItems(trackKey, levelNumber, praticoItems){
+  const key = `${trackKey}-${levelNumber}`;
+  const expected = LEVEL_PRACTICO_INTEGRATIONS[key] || [];
+  const out = [...praticoItems];
+  expected.forEach(item => {
+    const alreadyPresent = out.some(existing => existing.includes(item));
+    if(!alreadyPresent){
+      out.push(item);
+    }
+  });
+  return out;
+}
+
+function applyTopicLinks(text, links){
+  let out = text;
+  links.forEach(topic => {
+    const anchor = `<a class="topic-link" href="${topic.href}" target="_blank" rel="noopener noreferrer">${topic.label}</a>`;
+    out = out.split(topic.label).join(anchor);
+  });
+  return out;
+}
+
+function linkifyStaticSections(trackKey){
+  const selectors = [
+    '.hero .lead',
+    '#premesse .prem p',
+    '#percorso .sec-head p',
+    '#note .nt p',
+    '#fattibilita .sec-head p',
+    '#fattibilita .feas .l',
+    '#fattibilita .feas-foot'
+  ];
+  const links = getTrackLinks(trackKey, 2);
+  document.querySelectorAll(selectors.join(','))
+    .forEach(el => {
+      if(!el.dataset.rawHtml){
+        el.dataset.rawHtml = el.innerHTML;
+      }
+      el.innerHTML = applyTopicLinks(el.dataset.rawHtml, links);
+    });
+}
+
 function renderTrack(key){
   const t = DATA[key];
   document.getElementById('trackName').textContent = t.name;
   document.getElementById('trackDesc').textContent = t.desc;
   const wrap = document.getElementById('levels');
   wrap.innerHTML = t.levels.map(lv => {
+    const links = getTrackLinks(key, lv.n);
+    const teoricoItems = enrichTeoricoItems(key, lv.n, lv.teorico);
+    const praticoItems = enrichPraticoItems(key, lv.n, lv.pratico);
     const isTarget = lv.n === t.target;
-    const li = arr => arr.map(x => `<li>${x}</li>`).join('');
+    const li = arr => arr.map(x => `<li>${applyTopicLinks(x, links)}</li>`).join('');
     const valida = lv.valida ? `
-      <div class="callout valid"><span class="k">Come si valida</span>${lv.valida}</div>` : '';
+      <div class="callout valid"><span class="k">Come si valida</span>${applyTopicLinks(lv.valida, links)}</div>` : '';
     const nota = lv.nota ? `
-      <div class="callout note"><span class="k">Nota</span>${lv.nota}</div>` : '';
+      <div class="callout note"><span class="k">Nota</span>${applyTopicLinks(lv.nota, links)}</div>` : '';
     return `
     <div class="level ${isTarget ? 'is-target' : ''}">
       <div class="node">${lv.n}</div>
@@ -519,13 +911,14 @@ function renderTrack(key){
           ${isTarget ? '<span class="target-badge">Target</span>' : ''}
         </div>
         <div class="card-body">
-          <div class="col"><h5>Teorico</h5><ul>${li(lv.teorico)}</ul></div>
-          <div class="col"><h5>Pratico</h5><ul>${li(lv.pratico)}</ul></div>
+          <div class="col"><h5>Teorico</h5><ul>${li(teoricoItems)}</ul></div>
+          <div class="col"><h5>Pratico</h5><ul>${li(praticoItems)}</ul></div>
         </div>
         ${valida}${nota}
       </div>
     </div>`;
   }).join('');
+  linkifyStaticSections(key);
   observeFades();
 }
 
